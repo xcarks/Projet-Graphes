@@ -1,0 +1,159 @@
+######################################################################
+TABLEAU DE CONTRAINTES : 6-table-exemple-enonce.txt
+######################################################################
+
+======================================================================
+1. Lecture du tableau de contraintes
+======================================================================
+Nombre de tâches : 5
+
+Tâche | Durée | Prédécesseurs
+------+-------+--------------
+    1 |     1 |         Aucun
+    2 |     2 |         Aucun
+    3 |     3 |             1
+    4 |     4 |           1 2
+    5 |     5 |           2 4
+
+======================================================================
+2. Graphe d'ordonnancement
+======================================================================
+* Création du graphe d'ordonnancement :
+7 sommets (0 = alpha, 6 = omega)
+9 arcs
+0 -> 1 = 0
+0 -> 2 = 0
+1 -> 3 = 1
+1 -> 4 = 1
+2 -> 4 = 2
+2 -> 5 = 2
+3 -> 6 = 3
+4 -> 5 = 4
+5 -> 6 = 5
+
+* Matrice des valeurs :
+  0 1 2 3 4 5 6
+0 * 0 0 * * * *
+1 * * * 1 1 * *
+2 * * * * 2 2 *
+3 * * * * * * 3
+4 * * * * * 4 *
+5 * * * * * * 5
+6 * * * * * * *
+
+======================================================================
+3. Vérification des propriétés du graphe
+======================================================================
+Il y a un seul point d'entrée, 0
+Il y a un seul point de sortie, 6
+* Détection de circuit
+* Méthode d'élimination des points d'entrée
+Points d'entrée : 0   (itération 0)
+Suppression des points d'entrée
+Sommets restants : 1 2 3 4 5 6
+Points d'entrée : 1 2   (itération 1)
+Suppression des points d'entrée
+Sommets restants : 3 4 5 6
+Points d'entrée : 3 4   (itération 2)
+Suppression des points d'entrée
+Sommets restants : 5 6
+Points d'entrée : 5   (itération 3)
+Suppression des points d'entrée
+Sommets restants : 6
+Points d'entrée : 6   (itération 4)
+Suppression des points d'entrée
+Sommets restants : Aucun
+-> Il n'y a pas de circuit
+Il n'y a pas d'arcs négatifs
+-> C'est un graphe d'ordonnancement
+
+======================================================================
+4. Rangs des sommets
+======================================================================
+Le rang d'un sommet est le numéro de l'itération à laquelle il a été
+éliminé dans la méthode d'élimination des points d'entrée (étape 3).
+
+Rang | Sommets
+-----+--------
+   0 |       0
+   1 |     1 2
+   2 |     3 4
+   3 |       5
+   4 |       6
+
+Sommet | Rang
+-------+-----
+     0 |    0
+     1 |    1
+     2 |    1
+     3 |    2
+     4 |    2
+     5 |    3
+     6 |    4
+
+Ordre des sommets par rangs croissants : 0 1 2 3 4 5 6
+
+======================================================================
+5. Calendrier au plus tôt (rangs croissants)
+======================================================================
+Sommet | Rang | Prédécesseurs |        Dates par prédécesseur | Date au plus tôt
+-------+------+---------------+-------------------------------+-----------------
+     0 |    0 |         Aucun |                             - |                0
+     1 |    1 |             0 |                 0+0=0 (par 0) |                0
+     2 |    1 |             0 |                 0+0=0 (par 0) |                0
+     3 |    2 |             1 |                 0+1=1 (par 1) |                1
+     4 |    2 |           1 2 |  0+1=1 (par 1), 0+2=2 (par 2) |                2
+     5 |    3 |           2 4 |  0+2=2 (par 2), 2+4=6 (par 4) |                6
+     6 |    4 |           3 5 | 1+3=4 (par 3), 6+5=11 (par 5) |               11
+
+Durée totale du projet : 11
+
+======================================================================
+6. Calendrier au plus tard (rangs décroissants)
+======================================================================
+Convention : date au plus tard de 6 (omega) = date au plus tôt de 6 = 11
+
+Sommet | Rang | Successeurs |         Dates par successeur | Date au plus tard
+-------+------+-------------+------------------------------+------------------
+     6 |    4 |       Aucun |                            - |                11
+     5 |    3 |           6 |               11-5=6 (par 6) |                 6
+     4 |    2 |           5 |                6-4=2 (par 5) |                 2
+     3 |    2 |           6 |               11-3=8 (par 6) |                 8
+     2 |    1 |         4 5 | 2-2=0 (par 4), 6-2=4 (par 5) |                 0
+     1 |    1 |         3 4 | 8-1=7 (par 3), 2-1=1 (par 4) |                 1
+     0 |    0 |         1 2 | 1-0=1 (par 1), 0-0=0 (par 2) |                 0
+
+======================================================================
+7. Marges totales et marges libres
+======================================================================
+Sommet | Date au plus tôt | Date au plus tard | Marge totale | Marge libre
+-------+------------------+-------------------+--------------+------------
+     0 |                0 |                 0 |        0-0=0 |           0
+     1 |                0 |                 1 |        1-0=1 |           0
+     2 |                0 |                 0 |        0-0=0 |           0
+     3 |                1 |                 8 |        8-1=7 |           7
+     4 |                2 |                 2 |        2-2=0 |           0
+     5 |                6 |                 6 |        6-6=0 |           0
+     6 |               11 |                11 |      11-11=0 |           0
+
+======================================================================
+8. Chemin(s) critique(s)
+======================================================================
+Sommets critiques (marge totale nulle) : 0 2 4 5 6
+Nombre de chemins critiques : 1
+Chemin critique n°1 : 0 -> 2 -> 4 -> 5 -> 6   (longueur = 11)
+
+======================================================================
+Récapitulatif
+======================================================================
+    Tâche | Durée | Rang | Plus tôt | Plus tard | Marge totale | Marge libre | Critique
+----------+-------+------+----------+-----------+--------------+-------------+---------
+0 (alpha) |     0 |    0 |        0 |         0 |            0 |           0 |      oui
+        1 |     1 |    1 |        0 |         1 |            1 |           0 |      non
+        2 |     2 |    1 |        0 |         0 |            0 |           0 |      oui
+        3 |     3 |    2 |        1 |         8 |            7 |           7 |      non
+        4 |     4 |    2 |        2 |         2 |            0 |           0 |      oui
+        5 |     5 |    3 |        6 |         6 |            0 |           0 |      oui
+6 (omega) |     0 |    4 |       11 |        11 |            0 |           0 |      oui
+
+Durée totale du projet : 11

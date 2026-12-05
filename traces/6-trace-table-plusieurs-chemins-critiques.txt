@@ -1,0 +1,176 @@
+######################################################################
+TABLEAU DE CONTRAINTES : 6-table-plusieurs-chemins-critiques.txt
+######################################################################
+
+======================================================================
+1. Lecture du tableau de contraintes
+======================================================================
+Nombre de tâches : 7
+
+Tâche | Durée | Prédécesseurs
+------+-------+--------------
+    1 |     2 |         Aucun
+    2 |     3 |         Aucun
+    3 |     4 |             1
+    4 |     3 |             2
+    5 |     1 |           3 4
+    6 |     3 |             1
+    7 |     2 |             6
+
+======================================================================
+2. Graphe d'ordonnancement
+======================================================================
+* Création du graphe d'ordonnancement :
+9 sommets (0 = alpha, 8 = omega)
+10 arcs
+0 -> 1 = 0
+0 -> 2 = 0
+1 -> 3 = 2
+1 -> 6 = 2
+2 -> 4 = 3
+3 -> 5 = 4
+4 -> 5 = 3
+5 -> 8 = 1
+6 -> 7 = 3
+7 -> 8 = 2
+
+* Matrice des valeurs :
+  0 1 2 3 4 5 6 7 8
+0 * 0 0 * * * * * *
+1 * * * 2 * * 2 * *
+2 * * * * 3 * * * *
+3 * * * * * 4 * * *
+4 * * * * * 3 * * *
+5 * * * * * * * * 1
+6 * * * * * * * 3 *
+7 * * * * * * * * 2
+8 * * * * * * * * *
+
+======================================================================
+3. Vérification des propriétés du graphe
+======================================================================
+Il y a un seul point d'entrée, 0
+Il y a un seul point de sortie, 8
+* Détection de circuit
+* Méthode d'élimination des points d'entrée
+Points d'entrée : 0   (itération 0)
+Suppression des points d'entrée
+Sommets restants : 1 2 3 4 5 6 7 8
+Points d'entrée : 1 2   (itération 1)
+Suppression des points d'entrée
+Sommets restants : 3 4 5 6 7 8
+Points d'entrée : 3 4 6   (itération 2)
+Suppression des points d'entrée
+Sommets restants : 5 7 8
+Points d'entrée : 5 7   (itération 3)
+Suppression des points d'entrée
+Sommets restants : 8
+Points d'entrée : 8   (itération 4)
+Suppression des points d'entrée
+Sommets restants : Aucun
+-> Il n'y a pas de circuit
+Il n'y a pas d'arcs négatifs
+-> C'est un graphe d'ordonnancement
+
+======================================================================
+4. Rangs des sommets
+======================================================================
+Le rang d'un sommet est le numéro de l'itération à laquelle il a été
+éliminé dans la méthode d'élimination des points d'entrée (étape 3).
+
+Rang | Sommets
+-----+--------
+   0 |       0
+   1 |     1 2
+   2 |   3 4 6
+   3 |     5 7
+   4 |       8
+
+Sommet | Rang
+-------+-----
+     0 |    0
+     1 |    1
+     2 |    1
+     3 |    2
+     4 |    2
+     5 |    3
+     6 |    2
+     7 |    3
+     8 |    4
+
+Ordre des sommets par rangs croissants : 0 1 2 3 4 6 5 7 8
+
+======================================================================
+5. Calendrier au plus tôt (rangs croissants)
+======================================================================
+Sommet | Rang | Prédécesseurs |       Dates par prédécesseur | Date au plus tôt
+-------+------+---------------+------------------------------+-----------------
+     0 |    0 |         Aucun |                            - |                0
+     1 |    1 |             0 |                0+0=0 (par 0) |                0
+     2 |    1 |             0 |                0+0=0 (par 0) |                0
+     3 |    2 |             1 |                0+2=2 (par 1) |                2
+     4 |    2 |             2 |                0+3=3 (par 2) |                3
+     6 |    2 |             1 |                0+2=2 (par 1) |                2
+     5 |    3 |           3 4 | 2+4=6 (par 3), 3+3=6 (par 4) |                6
+     7 |    3 |             6 |                2+3=5 (par 6) |                5
+     8 |    4 |           5 7 | 6+1=7 (par 5), 5+2=7 (par 7) |                7
+
+Durée totale du projet : 7
+
+======================================================================
+6. Calendrier au plus tard (rangs décroissants)
+======================================================================
+Convention : date au plus tard de 8 (omega) = date au plus tôt de 8 = 7
+
+Sommet | Rang | Successeurs |         Dates par successeur | Date au plus tard
+-------+------+-------------+------------------------------+------------------
+     8 |    4 |       Aucun |                            - |                 7
+     7 |    3 |           8 |                7-2=5 (par 8) |                 5
+     5 |    3 |           8 |                7-1=6 (par 8) |                 6
+     6 |    2 |           7 |                5-3=2 (par 7) |                 2
+     4 |    2 |           5 |                6-3=3 (par 5) |                 3
+     3 |    2 |           5 |                6-4=2 (par 5) |                 2
+     2 |    1 |           4 |                3-3=0 (par 4) |                 0
+     1 |    1 |         3 6 | 2-2=0 (par 3), 2-2=0 (par 6) |                 0
+     0 |    0 |         1 2 | 0-0=0 (par 1), 0-0=0 (par 2) |                 0
+
+======================================================================
+7. Marges totales et marges libres
+======================================================================
+Sommet | Date au plus tôt | Date au plus tard | Marge totale | Marge libre
+-------+------------------+-------------------+--------------+------------
+     0 |                0 |                 0 |        0-0=0 |           0
+     1 |                0 |                 0 |        0-0=0 |           0
+     2 |                0 |                 0 |        0-0=0 |           0
+     3 |                2 |                 2 |        2-2=0 |           0
+     4 |                3 |                 3 |        3-3=0 |           0
+     5 |                6 |                 6 |        6-6=0 |           0
+     6 |                2 |                 2 |        2-2=0 |           0
+     7 |                5 |                 5 |        5-5=0 |           0
+     8 |                7 |                 7 |        7-7=0 |           0
+
+======================================================================
+8. Chemin(s) critique(s)
+======================================================================
+Sommets critiques (marge totale nulle) : 0 1 2 3 4 5 6 7 8
+Nombre de chemins critiques : 3
+Chemin critique n°1 : 0 -> 1 -> 3 -> 5 -> 8   (longueur = 7)
+Chemin critique n°2 : 0 -> 1 -> 6 -> 7 -> 8   (longueur = 7)
+Chemin critique n°3 : 0 -> 2 -> 4 -> 5 -> 8   (longueur = 7)
+
+======================================================================
+Récapitulatif
+======================================================================
+    Tâche | Durée | Rang | Plus tôt | Plus tard | Marge totale | Marge libre | Critique
+----------+-------+------+----------+-----------+--------------+-------------+---------
+0 (alpha) |     0 |    0 |        0 |         0 |            0 |           0 |      oui
+        1 |     2 |    1 |        0 |         0 |            0 |           0 |      oui
+        2 |     3 |    1 |        0 |         0 |            0 |           0 |      oui
+        3 |     4 |    2 |        2 |         2 |            0 |           0 |      oui
+        4 |     3 |    2 |        3 |         3 |            0 |           0 |      oui
+        5 |     1 |    3 |        6 |         6 |            0 |           0 |      oui
+        6 |     3 |    2 |        2 |         2 |            0 |           0 |      oui
+        7 |     2 |    3 |        5 |         5 |            0 |           0 |      oui
+8 (omega) |     0 |    4 |        7 |         7 |            0 |           0 |      oui
+
+Durée totale du projet : 7

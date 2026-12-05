@@ -1,0 +1,9 @@
+######################################################################
+TABLEAU DE CONTRAINTES : 6-table-erreur-numerotation.txt
+######################################################################
+
+======================================================================
+1. Lecture du tableau de contraintes
+======================================================================
+ERREUR dans le fichier : Les tâches doivent être numérotées de 1 à 3 : la tâche 3 est absente.
+-> Ce tableau ne peut pas être traité. Veuillez choisir un autre tableau.

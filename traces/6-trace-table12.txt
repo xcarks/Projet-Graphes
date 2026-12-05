@@ -1,0 +1,104 @@
+######################################################################
+TABLEAU DE CONTRAINTES : table 12.txt
+######################################################################
+
+======================================================================
+1. Lecture du tableau de contraintes
+======================================================================
+Nombre de tâches : 12
+
+Tâche | Durée | Prédécesseurs
+------+-------+--------------
+    1 |    10 |         Aucun
+    2 |    10 |         Aucun
+    3 |     9 |        1 2 10
+    4 |     5 |           1 2
+    5 |     4 |             4
+    6 |     2 |             5
+    7 |     2 |             4
+    8 |     4 |         5 7 9
+    9 |     8 |           3 4
+   10 |    12 |             9
+   11 |     2 |        6 8 10
+   12 |    20 |           1 6
+
+======================================================================
+2. Graphe d'ordonnancement
+======================================================================
+* Création du graphe d'ordonnancement :
+14 sommets (0 = alpha, 13 = omega)
+23 arcs
+0 -> 1 = 0
+0 -> 2 = 0
+1 -> 3 = 10
+1 -> 4 = 10
+1 -> 12 = 10
+2 -> 3 = 10
+2 -> 4 = 10
+3 -> 9 = 9
+4 -> 5 = 5
+4 -> 7 = 5
+4 -> 9 = 5
+5 -> 6 = 4
+5 -> 8 = 4
+6 -> 11 = 2
+6 -> 12 = 2
+7 -> 8 = 2
+8 -> 11 = 4
+9 -> 8 = 8
+9 -> 10 = 8
+10 -> 3 = 12
+10 -> 11 = 12
+11 -> 13 = 2
+12 -> 13 = 20
+
+* Matrice des valeurs :
+    0  1  2  3  4  5  6  7  8  9 10 11 12 13
+ 0  *  0  0  *  *  *  *  *  *  *  *  *  *  *
+ 1  *  *  * 10 10  *  *  *  *  *  *  * 10  *
+ 2  *  *  * 10 10  *  *  *  *  *  *  *  *  *
+ 3  *  *  *  *  *  *  *  *  *  9  *  *  *  *
+ 4  *  *  *  *  *  5  *  5  *  5  *  *  *  *
+ 5  *  *  *  *  *  *  4  *  4  *  *  *  *  *
+ 6  *  *  *  *  *  *  *  *  *  *  *  2  2  *
+ 7  *  *  *  *  *  *  *  *  2  *  *  *  *  *
+ 8  *  *  *  *  *  *  *  *  *  *  *  4  *  *
+ 9  *  *  *  *  *  *  *  *  8  *  8  *  *  *
+10  *  *  * 12  *  *  *  *  *  *  * 12  *  *
+11  *  *  *  *  *  *  *  *  *  *  *  *  *  2
+12  *  *  *  *  *  *  *  *  *  *  *  *  * 20
+13  *  *  *  *  *  *  *  *  *  *  *  *  *  *
+
+======================================================================
+3. Vérification des propriétés du graphe
+======================================================================
+Il y a un seul point d'entrée, 0
+Il y a un seul point de sortie, 13
+* Détection de circuit
+* Méthode d'élimination des points d'entrée
+Points d'entrée : 0   (itération 0)
+Suppression des points d'entrée
+Sommets restants : 1 2 3 4 5 6 7 8 9 10 11 12 13
+Points d'entrée : 1 2   (itération 1)
+Suppression des points d'entrée
+Sommets restants : 3 4 5 6 7 8 9 10 11 12 13
+Points d'entrée : 4   (itération 2)
+Suppression des points d'entrée
+Sommets restants : 3 5 6 7 8 9 10 11 12 13
+Points d'entrée : 5 7   (itération 3)
+Suppression des points d'entrée
+Sommets restants : 3 6 8 9 10 11 12 13
+Points d'entrée : 6   (itération 4)
+Suppression des points d'entrée
+Sommets restants : 3 8 9 10 11 12 13
+Points d'entrée : 12   (itération 5)
+Suppression des points d'entrée
+Sommets restants : 3 8 9 10 11 13
+Points d'entrée : Aucun
+-> Il y a au moins un circuit : les sommets 3 8 9 10 11 13 ne peuvent pas être éliminés
+Il n'y a pas d'arcs négatifs
+-> Ce n'est PAS un graphe d'ordonnancement.
+   Propriété(s) non vérifiée(s) : pas de circuit
+
+Les calendriers ne peuvent pas être calculés pour ce tableau.
+-> Veuillez choisir un autre tableau de contraintes.
